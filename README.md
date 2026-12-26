@@ -73,3 +73,13 @@ redespliega solo con cada commit de datos.
 - Datos: [SEC Chile](https://www.sec.cl/) — información pública de interrupciones de suministro.
 - Geometrías comunales: [fcortes/Chile-GeoJSON](https://github.com/fcortes/Chile-GeoJSON).
 - Mapa base: © OpenStreetMap © CARTO.
+
+## Uso de IA
+
+Parte del código y de los textos se desarrolló con asistencia de Claude (Anthropic). El autor es responsable del contenido.
+
+## Cómo citar
+
+Arias-Carrasco, I. (2026). *Monitor de cortes de luz en Chile* [Software]. GitHub. https://github.com/ayam-arias/monitor-sinluz
+
+GitHub también entrega la cita en APA y BibTeX con el botón "Cite this repository".

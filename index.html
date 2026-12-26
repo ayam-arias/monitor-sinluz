@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Monitor de Cortes de Luz · Ian Arias</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Monitor en tiempo casi real de clientes sin suministro eléctrico en Chile. Fuente: SEC. Desarrollado por Ian Arias, analista geoespacial.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -11,14 +12,14 @@
 <style>
   /* ============ Paleta GeoIAN ============ */
   :root{
-    --bg:        #060a13;   /* fondo casi negro azulado */
-    --panel:     #0c1424;   /* paneles */
-    --panel-2:   #101b30;   /* paneles elevados */
-    --border:    #1c2b48;   /* bordes */
-    --text:      #e9eef7;
-    --muted:     #8ea1c0;
-    --accent:    #4aa3e8;   /* azul claro */
-    --accent-2:  #1f5fa8;   /* azul profundo */
+    --bg:        #0F1726;   /* fondo casi negro azulado */
+    --panel:     #16213A;   /* paneles */
+    --panel-2:   #1B2843;   /* paneles elevados */
+    --border:    #2A3A58;   /* bordes */
+    --text:      #E6ECF5;
+    --muted:     #9AA7BD;
+    --accent:    #21A9D8;   /* azul claro */
+    --accent-2:  #2B4A86;   /* azul profundo */
     --rojo:      #ff4d5e;
     --naranjo:   #ff9f43;
     --amarillo:  #ffd54a;
@@ -38,7 +39,7 @@
 
   .card{
     background:var(--panel);border:1px solid var(--border);border-radius:12px;
-    padding:14px 16px;box-shadow:0 0 0 1px rgba(74,163,232,.06),0 8px 24px rgba(0,0,0,.35);
+    padding:14px 16px;box-shadow:0 0 0 1px rgba(33,169,216,.06),0 8px 24px rgba(0,0,0,.35);
   }
 
   /* ============ Sidebar ============ */
@@ -93,16 +94,16 @@
   .rangos button.act{background:var(--accent-2);border-color:var(--accent);color:#fff;font-weight:600}
   #grafico-wrap{position:relative;height:230px;margin-top:10px}
 
-  #mapa{height:620px;border-radius:10px;background:#0a101d}
+  #mapa{height:620px;border-radius:10px;background:#121C30}
   .map-card{padding:14px}
   .leaflet-container{font:inherit}
   .leyenda{
-    background:rgba(12,20,36,.92);border:1px solid var(--border);border-radius:10px;
+    background:rgba(22,33,58,.92);border:1px solid var(--border);border-radius:10px;
     padding:10px 14px;color:var(--text);font-size:.78rem;line-height:1.9
   }
   .leyenda b{display:block;margin-bottom:4px;color:var(--accent)}
   .leyenda .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
-  .popup-com b{color:var(--accent-2)}
+  .popup-com b{color:#1B2A4A}
 
   footer{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.75rem;padding:6px 0 14px}
   footer a{color:var(--muted);text-decoration:underline}
@@ -115,6 +116,7 @@
   <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar">
     <div class="card brand">
+      <a href="https://ayam-arias.github.io" target="_blank" rel="noopener"><img src="assets/geoian-logo.svg" alt="GeoIAN" height="38" style="display:block;margin-bottom:10px"></a>
       <h1>Monitor de Cortes de Luz</h1>
       <div class="sub">Ian Arias · Análisis Geoespacial</div>
       <div class="tag">Ing. en Geomensura y Cartografía · GIS · Teledetección · RPAS</div>
@@ -133,6 +135,7 @@
     <div class="card update">
       <div class="lbl">Hora de actualización</div>
       <div class="val" id="hora-act">—</div>
+      <div id="edad" style="font-size:.78rem;margin-top:4px"></div>
     </div>
 
     <div class="card fuente">
@@ -187,7 +190,7 @@
 
   <footer>
     Desarrollado por <a href="https://www.linkedin.com/in/ian-arias/" target="_blank" rel="noopener">Ian Arias</a> ·
-    Datos: SEC Chile · Actualización horaria vía GitHub Actions ·
+    Datos: SEC Chile · Actualización programada cada hora con GitHub Actions; puede retrasarse ·
     Inspirado en el trabajo original de <a href="https://diland9.github.io/monitor-sinluz/" target="_blank" rel="noopener">@aprendecondiland</a>
   </footer>
 </div>
@@ -239,6 +242,9 @@ function render(){
   $('hora-act').textContent = f.toLocaleString('es-CL',
     {timeZone:'America/Santiago', day:'2-digit', month:'2-digit', year:'numeric',
      hour:'2-digit', minute:'2-digit'}) + ' hrs';
+  const horas = (Date.now() - f.getTime()) / 36e5;
+  $('edad').textContent = horas < 1 ? 'Dato de hace menos de 1 hora' : `Dato de hace ${Math.round(horas)} h` + (horas > 3 ? '. No refleja la situación actual' : '');
+  $('edad').style.color = horas > 3 ? COLORES.amarillo : COLORES.muted;
 
   poblarFiltros();
   renderKPI();
@@ -354,7 +360,7 @@ function renderGrafico(){
     data:{ labels, datasets:[{
       data: serie.map(p=>p.y),
       borderColor: COLORES.accent,
-      backgroundColor: 'rgba(74,163,232,.12)',
+      backgroundColor: 'rgba(33,169,216,.12)',
       fill: true, tension:.3, pointRadius:0, borderWidth:2,
     }]},
     options:{

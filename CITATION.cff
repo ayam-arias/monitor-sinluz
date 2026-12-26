@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si usa este material, cítelo con estos datos."
+type: software
+title: "Monitor de cortes de luz en Chile"
+date-released: "2026-12-25"
+abstract: "Panel web de clientes sin suministro eléctrico en Chile con datos de la Superintendencia de Electricidad y Combustibles."
+authors:
+  - given-names: "Ian"
+    family-names: "Arias-Carrasco"
+    orcid: "https://orcid.org/0009-0000-6518-7572"
+    affiliation: "Instituto Profesional Santo Tomás; Instituto Profesional AIEP"
+repository-code: "https://github.com/ayam-arias/monitor-sinluz"
+url: "https://ayam-arias.github.io/monitor-sinluz/"
+keywords:
+  - "electricidad"
+  - "cortes de luz"
+  - "SEC"
+  - "Chile"
+  - "mapa web"
